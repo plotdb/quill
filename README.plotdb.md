@@ -28,6 +28,7 @@ Fork 自 [slab/quill](https://github.com/slab/quill)，修正上游未處理的�
 |---|---|
 | 1.0.0 | slab/quill@2.0.3 |
 | 1.0.1 | slab/quill@2.0.3 ( 加上 `quill` 依賴, 見下方「安全性監控」 ) |
+| 1.0.2 | slab/quill@2.0.3 ( 1.0.1 誤從 `packages/quill` 發布, 缺少 build 產物, 已 deprecate; 加上 `prepublishOnly` 檢查 ) |
 
 ## Release 流程
 
@@ -48,8 +49,9 @@ git add packages/quill/package.json
 git commit -m "Release x.y.z"
 git tag vx.y.z
 
-# 5. Publish
+# 5. Publish ( 一定要在 dist 底下; prepublishOnly 會檢查 quill.js / dist/quill.js, 在其他目錄會失敗 )
 cd packages/quill/dist
+npm pack --dry-run | grep dist/quill.js   # 確認 build 產物在清單裡
 npm publish --access public --otp=<otp>
 
 # 6. Push

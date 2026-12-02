@@ -1,6 +1,6 @@
 {
   "name": "@plotdb/quill",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "upstream": "slab/quill@2.0.3",
   "description": "Your powerful, rich text editor",
   "author": "Jason Chen <jhchen7@gmail.com>",
@@ -85,7 +85,8 @@
     "test": "run-s test:*",
     "test:unit": "vitest --config test/unit/vitest.config.ts",
     "test:fuzz": "vitest --config test/fuzz/vitest.config.ts",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "prepublishOnly": "test -f quill.js && test -f dist/quill.js || (echo 'publish from packages/quill/dist after npm run build:quill' >&2; exit 1)"
   },
   "keywords": [
     "quill",
