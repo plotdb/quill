@@ -1,6 +1,6 @@
 {
   "name": "@plotdb/quill",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "upstream": "slab/quill@2.0.3",
   "description": "Your powerful, rich text editor",
   "author": "Jason Chen <jhchen7@gmail.com>",
@@ -11,6 +11,7 @@
     "eventemitter3": "^5.0.1",
     "lodash-es": "^4.17.21",
     "parchment": "^3.0.0",
+    "quill": "2.0.3",
     "quill-delta": "^5.1.0"
   },
   "devDependencies": {
